@@ -1,0 +1,303 @@
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{array,tabularx,booktabs}
+\usepackage{hyperref}
+\usepackage{listings}
+
+\definecolor{amritamaroon}{RGB}{128,0,32}
+\definecolor{lightgray}{RGB}{245,245,245}
+\definecolor{darkgray}{RGB}{65,65,65}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=amritamaroon,
+    urlcolor=blue
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small 26CS738 -- Deep Learning}
+\rhead{\small Week 2 Laboratory}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+
+\titleformat{\section}
+  {\large\bfseries\color{amritamaroon}}{\thesection}{0.7em}{}
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{darkgray}}{\thesubsection}{0.7em}{}
+
+\setlist[enumerate]{leftmargin=*,itemsep=5pt}
+\setlist[itemize]{leftmargin=*,itemsep=4pt}
+
+\begin{document}
+
+\begin{center}
+    {\Large\bfseries\color{amritamaroon} AMRITA VISHWA VIDYAPEETHAM}\\[3pt]
+    {\normalsize Amrita School of Computing -- Coimbatore}\\[9pt]
+    {\large\bfseries M.Tech. Computer Science and Engineering}\\[3pt]
+    {\large\bfseries Course Code: 26CS738}\\
+    {\large\bfseries Deep Learning}\\[10pt]
+    \rule{\textwidth}{0.8pt}\\[7pt]
+    {\LARGE\bfseries Laboratory Exercise -- Week 2}\\[5pt]
+    {\large\bfseries Understanding Learning Through Mathematical Models}\\[7pt]
+    \rule{\textwidth}{0.8pt}
+\end{center}
+
+\section{Aim}
+
+To investigate the mathematical foundations of learning by developing and
+experimenting with a simple linear model, quantifying prediction error, and
+understanding how model parameters can be adjusted to improve predictions.
+
+\section{Learning Outcomes}
+
+After completing this exercise, students should be able to:
+\begin{enumerate}
+    \item Identify input variables, target values, model parameters, and predicted
+    outputs in a supervised learning problem.
+    \item Formulate and investigate a simple linear model.
+    \item Explain the roles of weight and bias in determining model predictions.
+    \item Calculate residuals and Mean Squared Error (MSE).
+    \item Visualise how a loss function changes with model parameters.
+    \item Explain the basic intuition behind parameter optimisation and gradient
+    descent.
+    \item Relate a weighted-sum model to the mathematical foundation of an
+    artificial neuron.
+\end{enumerate}
+
+\section{Background}
+
+A machine-learning model can be viewed as a mathematical function whose
+parameters are estimated from data. Consider a simple linear model:
+
+\[
+    \hat{y}=wx+b
+\]
+
+where \(x\) is the input, \(\hat{y}\) is the predicted output, \(w\) is the
+weight, and \(b\) is the bias. The model uses the values of \(w\) and \(b\) to
+produce predictions.
+
+For a dataset containing \(N\) observations, the residual for observation
+\(i\) is:
+
+\[
+    e_i=y_i-\hat{y}_i
+\]
+
+where \(y_i\) is the actual target value. One commonly used measure of
+prediction error is Mean Squared Error:
+
+\[
+    \operatorname{MSE}=
+    \frac{1}{N}\sum_{i=1}^{N}(y_i-\hat{y}_i)^2
+\]
+
+Learning can be viewed as finding parameter values that minimise a chosen
+loss function. Gradient descent is one optimisation method used for this
+purpose. For a parameter \(w\), its update can be expressed as:
+
+\[
+    w_{\mathrm{new}}=
+    w_{\mathrm{old}}-\eta\frac{\partial L}{\partial w}
+\]
+
+where \(L\) is the loss function and \(\eta\) is the learning rate.
+
+A weighted-sum expression also appears in an artificial neuron. For two
+inputs, the weighted sum is:
+
+\[
+    z=w_1x_1+w_2x_2+b
+\]
+
+This provides a mathematical connection between a simple linear model and
+the basic computation performed by an artificial neuron.
+
+\section{Problem Description}
+
+Consider a numerical prediction problem in which one or more input variables
+are used to estimate a continuous target value. Your task is to investigate
+how a simple mathematical model produces predictions and how its parameters
+influence prediction error.
+
+You may identify or construct a small, meaningful numerical dataset for this
+exercise. Clearly state the source of the data or explain how the data were
+generated. The dataset should contain enough observations to support the
+experiments and visualisations.
+
+\section{Tasks}
+
+\subsection{Task 1: Understand the Dataset}
+
+\begin{enumerate}
+    \item Load or construct a numerical dataset suitable for a regression task.
+    \item Identify the input feature(s) and the target variable.
+    \item Inspect the number of observations, data types, ranges, and any
+    missing or unusual values.
+    \item Visualise the relationship between the input feature and target
+    variable using an appropriate plot.
+    \item Describe any visible trend or relationship.
+\end{enumerate}
+
+\subsection{Task 2: Investigate a Linear Model}
+
+\begin{enumerate}
+    \item Formulate a linear model of the form \(\hat{y}=wx+b\).
+    \item Select a few different values for \(w\) and \(b\).
+    \item Generate predictions for the observations using each parameter
+    combination.
+    \item Plot the resulting lines along with the observed data points.
+    \item Explain how changing the weight and bias affects the position and
+    slope of the prediction line.
+\end{enumerate}
+
+\subsection{Task 3: Quantify Prediction Error}
+
+\begin{enumerate}
+    \item Calculate the predicted value for each observation.
+    \item Calculate the residual \(e_i=y_i-\hat{y}_i\).
+    \item Calculate the squared error for each observation.
+    \item Compute the Mean Squared Error for each parameter combination.
+    \item Compare the error values and identify which parameter combination
+    gives the lowest MSE among those tested.
+    \item Explain why squaring the residuals is useful when calculating MSE.
+\end{enumerate}
+
+\subsection{Task 4: Visualise the Loss Function}
+
+\begin{enumerate}
+    \item Fix the bias and evaluate MSE for a range of weight values.
+    \item Plot weight values against their corresponding MSE values.
+    \item Identify the approximate weight value at which the loss is minimum.
+    \item Repeat the experiment by varying the bias while keeping the weight
+    fixed.
+    \item If feasible, investigate the loss over a range of both weight and
+    bias values using a contour plot or a three-dimensional surface plot.
+    \item Explain what the visualisations reveal about parameter selection.
+\end{enumerate}
+
+\subsection{Task 5: Explore Parameter Optimisation}
+
+\begin{enumerate}
+    \item Investigate the basic idea of gradient descent as an iterative
+    procedure for reducing a loss function.
+    \item Identify the role of the learning rate in parameter updates.
+    \item Experiment with more than one learning-rate value.
+    \item Record how the loss changes over successive iterations.
+    \item Compare the observed behaviour for different learning rates.
+    \item Explain what may happen when the learning rate is too large or too
+    small.
+\end{enumerate}
+
+\subsection{Task 6: Connect the Linear Model to an Artificial Neuron}
+
+Consider a model with two inputs:
+
+\[
+    z=w_1x_1+w_2x_2+b
+\]
+
+\begin{enumerate}
+    \item Choose numerical values for \(x_1\), \(x_2\), \(w_1\), \(w_2\), and
+    \(b\).
+    \item Calculate the weighted sum \(z\) manually for at least three
+    different input and parameter combinations.
+    \item Apply a sigmoid transformation:
+
+    \[
+        \sigma(z)=\frac{1}{1+e^{-z}}
+    \]
+
+    \item Observe how changing the inputs, weights, and bias affects the
+    resulting output.
+    \item Explain the connection between this weighted-sum computation and
+    the computation performed by an artificial neuron.
+\end{enumerate}
+
+\section{Experimental Analysis and Discussion}
+
+Address the following questions in your notebook:
+
+\begin{enumerate}
+    \item What is the difference between an input feature, a target variable,
+    a model parameter, and a prediction?
+    \item What is the effect of increasing or decreasing the weight \(w\)?
+    \item What is the role of the bias \(b\)?
+    \item Why is a loss function required when fitting a model?
+    \item Can two different combinations of weight and bias produce similar
+    prediction errors? Explain using your observations.
+    \item What does a minimum in the loss-versus-parameter plot represent?
+    \item How does the learning rate influence gradient descent?
+    \item Why is the weighted-sum operation relevant to artificial neural
+    networks?
+    \item What are the limitations of representing every relationship using
+    a simple linear model?
+\end{enumerate}
+
+\section{Expected Deliverables}
+
+Submit an individual Jupyter Notebook containing:
+\begin{itemize}
+    \item Dataset description and exploratory analysis.
+    \item Implementation and experiments with the linear model.
+    \item Prediction and residual calculations.
+    \item MSE calculations for the parameter combinations investigated.
+    \item Required plots, including the loss visualisation.
+    \item Experiments and observations related to gradient descent.
+    \item Numerical examples illustrating the weighted-sum computation and
+    sigmoid transformation.
+    \item Responses to the experimental analysis questions.
+\end{itemize}
+
+The notebook must contain executed outputs, plots, and explanations. Organise
+the notebook using meaningful section headings and Markdown cells.
+
+\section{Submission Requirements}
+
+\begin{enumerate}
+    \item Save the completed notebook as \texttt{Lab\_02.ipynb}.
+    \item Create a folder using your university roll number inside the
+    \texttt{submissions/} directory of the Week 2 GitHub repository.
+    \item Include a student-level \texttt{README.md} briefly describing your
+    implementation, experiments, key observations, and significant use of AI
+    coding assistants.
+    \item Submit your work through the Fork-and-Pull-Request workflow described
+    in the repository's \texttt{README.md}.
+    \item Use the following pull request title format:
+
+    \begin{center}
+        \texttt{ROLL\_NUMBER -- Lab 02 -- Understanding Learning Through Mathematical Models}
+    \end{center}
+
+    \item Ensure that the pull request contains only your own submission files.
+    \item Your submission is considered complete only after the pull request
+    has been reviewed and accepted by the instructor.
+\end{enumerate}
+
+\section{Responsible Use of AI Coding Assistants}
+
+AI coding assistants may be used to support implementation, debugging, and
+experimentation. However, you are responsible for understanding and validating
+the submitted work. Verify generated code, interpret the outputs, and disclose
+significant AI assistance in your student-level README file and pull request
+description. You may be asked to explain your mathematical reasoning,
+implementation, and experimental decisions during evaluation.
+
+\vspace{8pt}
+\begin{center}
+    \rule{0.8\textwidth}{0.5pt}\\[5pt]
+    \textbf{Individual Exercise:} Each student must complete and submit their
+    own implementation and analysis.
+\end{center}
+
+\end{document}
